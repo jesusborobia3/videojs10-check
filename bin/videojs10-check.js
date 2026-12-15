@@ -63,16 +63,17 @@ function printOverride (root, findings, format) {
   const risky = findings.filter((x) => x.code === 'PLUGIN_RANGE_ALLOWS_10')
   if (!risky.length) return
 
+  // pnpm 11 and later ignore the "pnpm" field of package.json; pnpm 10 reads both places.
+  const pnpm = fs.existsSync(path.join(root, 'pnpm-lock.yaml'))
   const pin = { 'video.js': '^8' }
   let snippet
-  if (fs.existsSync(path.join(root, 'pnpm-lock.yaml'))) snippet = { pnpm: { overrides: pin } }
-  else if (fs.existsSync(path.join(root, 'yarn.lock'))) snippet = { resolutions: pin }
+  if (pnpm) snippet = 'overrides:\n  video.js: ^8'
+  else if (fs.existsSync(path.join(root, 'yarn.lock'))) snippet = JSON.stringify({ resolutions: pin }, null, 2)
   // npm rejects a global override that differs from a direct dependency's spec.
-  else snippet = { overrides: Object.fromEntries(risky.map((x) => [x.package, pin])) }
+  else snippet = JSON.stringify({ overrides: Object.fromEntries(risky.map((x) => [x.package, pin])) }, null, 2)
 
-  const json = JSON.stringify(snippet, null, 2)
-  process.stdout.write('\nTo stay on Video.js 8, merge this into your root package.json:\n\n')
-  process.stdout.write(format === 'markdown' ? '```json\n' + json + '\n```\n' : json + '\n')
+  process.stdout.write(`\nTo stay on Video.js 8, merge this into your root ${pnpm ? 'pnpm-workspace.yaml' : 'package.json'}:\n\n`)
+  process.stdout.write(format === 'markdown' ? '```' + (pnpm ? 'yaml' : 'json') + '\n' + snippet + '\n```\n' : snippet + '\n')
 }
 
 function main () {

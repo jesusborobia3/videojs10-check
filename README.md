@@ -26,6 +26,8 @@ npx github:jesusborobia3/videojs10-check --migrating   # list every plugin that 
 npx github:jesusborobia3/videojs10-check src --format markdown
 ```
 
+When a plugin's range can pull v10, the text and Markdown output end with the override to paste (npm, pnpm or yarn).
+
 Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `json`, `github`, `markdown`, `sarif` (for GitHub code scanning). Silence a line with `// videojs10-check-disable-line` or `// videojs10-check-disable-next-line`.
 
 ### GitHub Action

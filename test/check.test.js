@@ -170,7 +170,6 @@ const cli = (dir, format) => execFileSync(process.execPath, [
 
 for (const [lock, expected] of [
   ['package-lock.json', { overrides: { 'videojs-record': { 'video.js': '^8' }, 'videojs-wavesurfer': { 'video.js': '^8' } } }],
-  ['pnpm-lock.yaml', { pnpm: { overrides: { 'video.js': '^8' } } }],
   ['yarn.lock', { resolutions: { 'video.js': '^8' } }]
 ]) {
   test(`CLI: one copyable override for two risky plugins with ${lock}`, (t) => {
@@ -193,6 +192,18 @@ for (const [lock, expected] of [
     for (const format of ['json', 'github', 'sarif']) assert.doesNotMatch(cli(dir, format), /"video\.js": "\^8"/)
   })
 }
+
+test('CLI: pnpm override goes to pnpm-workspace.yaml (pnpm 11+ ignores package.json)', (t) => {
+  const dir = project({
+    'pnpm-lock.yaml': '{}',
+    'package.json': { dependencies: { 'videojs-record': '^4.8.0' } },
+    'node_modules/video.js/package.json': pkg('video.js', '8.23.4'),
+    'node_modules/videojs-record/package.json': pkg('videojs-record', '4.8.0', { dependencies: { 'video.js': '>=7' } })
+  })
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  assert.match(cli(dir, 'text'), /root pnpm-workspace\.yaml:\n\noverrides:\n  video\.js: \^8\n$/)
+  assert.match(cli(dir, 'markdown'), /```yaml\noverrides:\n  video\.js: \^8\n```\n$/)
+})
 
 test('CLI: no override for an app range warning without a plugin warning', (t) => {
   const dir = project({ 'package.json': { dependencies: { 'video.js': '*' } } })
