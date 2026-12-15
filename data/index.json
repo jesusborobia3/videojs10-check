@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-15T16:25:43.992Z",
+ "generated": "2026-12-15T19:36:10.566Z",
  "target": "10.9.0",
  "summary": {
-  "packages": 786,
-  "weekly": 3727159,
+  "packages": 787,
+  "weekly": 3729301,
   "byVerdict": {
    "blocks-v10": {
     "count": 516,
-    "weekly": 3226062
+    "weekly": 3227824
    },
    "bundled": {
     "count": 75,
-    "weekly": 232970
+    "weekly": 233025
    },
    "gets-v10": {
     "count": 36,
@@ -19,10 +19,10 @@
    },
    "undeclared": {
     "count": 129,
-    "weekly": 33092
+    "weekly": 33417
    },
    "v10": {
-    "count": 20,
+    "count": 21,
     "weekly": 3863
    },
    "unclear": {
@@ -32,8 +32,9 @@
   }
  },
  "skipped": {
-  "no video.js": 921,
-  "no v8 or v10 API found": 156
+  "no video.js": 913,
+  "no v8 or v10 API found": 156,
+  "error": 8
  },
  "packages": [
   {
@@ -159,7 +160,7 @@
   {
    "name": "videojs-per-source-behaviors",
    "version": "3.0.1",
-   "weekly": 42350,
+   "weekly": 42844,
    "kind": "dependency",
    "range": "^7 || ^8",
    "verdict": "blocks-v10",
@@ -417,16 +418,6 @@
    "with": null
   },
   {
-   "name": "videojs-offset",
-   "version": "2.1.3",
-   "weekly": 3861,
-   "kind": "dependency",
-   "range": "^6 || ^7",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "videojs-theme-kit",
    "version": "0.0.15",
    "weekly": 3845,
@@ -442,6 +433,16 @@
    "weekly": 3667,
    "kind": "dependency",
    "range": "^5.19.2 || ^6.6.0 || ^7.2.0",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojs-offset",
+   "version": "2.1.3",
+   "weekly": 3648,
+   "kind": "dependency",
+   "range": "^6 || ^7",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -499,7 +500,7 @@
   {
    "name": "videojs-errors",
    "version": "6.2.0",
-   "weekly": 2533,
+   "weekly": 2692,
    "kind": "dependency",
    "range": "^6 || ^7 || ^8",
    "verdict": "blocks-v10",
@@ -519,7 +520,7 @@
   {
    "name": "videojs-playlist-ui",
    "version": "5.0.0",
-   "weekly": 2441,
+   "weekly": 2468,
    "kind": "peer",
    "range": "^8.0.0",
    "verdict": "blocks-v10",
@@ -528,7 +529,7 @@
   },
   {
    "name": "@erbium-ui/react",
-   "version": "0.7.8",
+   "version": "0.8.0",
    "weekly": 2374,
    "kind": null,
    "range": null,
@@ -707,6 +708,16 @@
    "with": null
   },
   {
+   "name": "@shiyanlou/marked",
+   "version": "2.2.22",
+   "weekly": 657,
+   "kind": "dependency",
+   "range": "^7.10.2",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "react-hook-videojs",
    "version": "4.0.1",
    "weekly": 648,
@@ -807,6 +818,16 @@
    "with": null
   },
   {
+   "name": "stream-engine-player",
+   "version": "0.0.49",
+   "weekly": 407,
+   "kind": "dependency",
+   "range": "7.6.6",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "videojs-video-element",
    "version": "1.4.8",
    "weekly": 399,
@@ -822,16 +843,6 @@
    "weekly": 398,
    "kind": "dependency",
    "range": "^8.10.0",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "@brightcove/videojs-flashls-source-handler",
-   "version": "1.4.8",
-   "weekly": 393,
-   "kind": "dependency",
-   "range": "^6 || ^7",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -897,6 +908,16 @@
    "with": null
   },
   {
+   "name": "videojs-dock",
+   "version": "3.0.0",
+   "weekly": 358,
+   "kind": "dependency",
+   "range": "^7.17.0",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "silvermine-videojs-quality-selector",
    "version": "1.1.2",
    "weekly": 355,
@@ -907,21 +928,21 @@
    "with": null
   },
   {
-   "name": "@srgssr/countdown-display",
-   "version": "1.0.1",
-   "weekly": 345,
-   "kind": "peer",
-   "range": "^8.0.0",
+   "name": "@brightcove/videojs-flashls-source-handler",
+   "version": "1.4.8",
+   "weekly": 349,
+   "kind": "dependency",
+   "range": "^6 || ^7",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
   {
-   "name": "videojs-dock",
-   "version": "3.0.0",
-   "weekly": 341,
-   "kind": "dependency",
-   "range": "^7.17.0",
+   "name": "@srgssr/countdown-display",
+   "version": "1.0.1",
+   "weekly": 345,
+   "kind": "peer",
+   "range": "^8.0.0",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -1107,6 +1128,16 @@
    "with": null
   },
   {
+   "name": "videojs-contextmenu-ui",
+   "version": "7.0.0",
+   "weekly": 241,
+   "kind": "dependency",
+   "range": "^8.0.0",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "vue-video-monitor",
    "version": "1.4.9",
    "weekly": 241,
@@ -1157,16 +1188,6 @@
    "with": null
   },
   {
-   "name": "videojs-contextmenu-ui",
-   "version": "7.0.0",
-   "weekly": 220,
-   "kind": "dependency",
-   "range": "^8.0.0",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "videojs-resolution-switcher-vjs7",
    "version": "1.0.0",
    "weekly": 219,
@@ -1183,6 +1204,16 @@
    "kind": null,
    "range": null,
    "verdict": "undeclared",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "lion-player",
+   "version": "1.2.3",
+   "weekly": 214,
+   "kind": "dependency",
+   "range": "^7.11.4",
+   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -1253,16 +1284,6 @@
    "kind": "dependency",
    "range": ">=7.0.0",
    "verdict": "gets-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "@shiyanlou/marked",
-   "version": "2.2.22",
-   "weekly": 186,
-   "kind": "dependency",
-   "range": "^7.10.2",
-   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -1407,6 +1428,16 @@
    "with": null
   },
   {
+   "name": "straas-videojs-cta-card",
+   "version": "2.1.2",
+   "weekly": 142,
+   "kind": null,
+   "range": null,
+   "verdict": "undeclared",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@srgssr/big-replay-button",
    "version": "1.0.1",
    "weekly": 140,
@@ -1432,6 +1463,16 @@
    "weekly": 138,
    "kind": "peer",
    "range": "^8.0.0",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojs-concurrence-limiter",
+   "version": "0.7.0",
+   "weekly": 138,
+   "kind": "dependency",
+   "range": "^6 || ^7",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -1497,16 +1538,6 @@
    "with": null
   },
   {
-   "name": "stream-engine-player",
-   "version": "0.0.49",
-   "weekly": 126,
-   "kind": "dependency",
-   "range": "7.6.6",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "videojs-chromecast",
    "version": "2.0.8",
    "weekly": 126,
@@ -1523,6 +1554,26 @@
    "kind": null,
    "range": null,
    "verdict": "bundled",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "@nft-portal/portal-player",
+   "version": "0.1.10",
+   "weekly": 123,
+   "kind": "dependency",
+   "range": "^7.19.2",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojs-awesome-watermark",
+   "version": "0.0.12",
+   "weekly": 123,
+   "kind": "dependency",
+   "range": "^7.20.1",
+   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -1657,6 +1708,16 @@
    "with": null
   },
   {
+   "name": "angular-video-js-player",
+   "version": "1.0.13",
+   "weekly": 100,
+   "kind": null,
+   "range": null,
+   "verdict": "undeclared",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@hola.org/videojs-hola-skin",
    "version": "0.0.5-110",
    "weekly": 99,
@@ -1672,16 +1733,6 @@
    "weekly": 99,
    "kind": "dependency",
    "range": "^6 || ^7",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "lion-player",
-   "version": "1.2.3",
-   "weekly": 97,
-   "kind": "dependency",
-   "range": "^7.11.4",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -1797,6 +1848,16 @@
    "with": null
   },
   {
+   "name": "videojs-automation",
+   "version": "0.3.1",
+   "weekly": 88,
+   "kind": null,
+   "range": null,
+   "verdict": "undeclared",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "videojs-nv-packaging",
    "version": "1.2.8",
    "weekly": 88,
@@ -1812,16 +1873,6 @@
    "weekly": 86,
    "kind": "peer",
    "range": "^5.19.2 || ^6 || ^7 || ^8",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojs-awesome-watermark",
-   "version": "0.0.12",
-   "weekly": 86,
-   "kind": "dependency",
-   "range": "^7.20.1",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -2217,6 +2268,16 @@
    "with": null
   },
   {
+   "name": "videojs-vimeo2",
+   "version": "2.0.6",
+   "weekly": 63,
+   "kind": null,
+   "range": null,
+   "verdict": "bundled",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@geoshar/videojs-vast-vpaid",
    "version": "3.0.0-beta.17",
    "weekly": 62,
@@ -2367,6 +2428,16 @@
    "with": null
   },
   {
+   "name": "@my-videojs/videojs-resolution-switcher",
+   "version": "1.0.6",
+   "weekly": 55,
+   "kind": null,
+   "range": null,
+   "verdict": "undeclared",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "videojs-fairplay",
    "version": "0.2.0",
    "weekly": 55,
@@ -2437,6 +2508,16 @@
    "with": null
   },
   {
+   "name": "@filmgardi/videojs-season-playlist",
+   "version": "1.0.6",
+   "weekly": 54,
+   "kind": "dependency",
+   "range": "^6 || ^7",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "loners-player",
    "version": "1.0.6",
    "weekly": 54,
@@ -2463,6 +2544,16 @@
    "kind": "dependency",
    "range": "^6.7.4",
    "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "hexo-tag-videojs",
+   "version": "0.0.5",
+   "weekly": 53,
+   "kind": null,
+   "range": null,
+   "verdict": "undeclared",
    "replace": "rebuild",
    "with": null
   },
@@ -2577,6 +2668,16 @@
    "with": null
   },
   {
+   "name": "videojs-dynamic-overlay",
+   "version": "2.0.0",
+   "weekly": 50,
+   "kind": "dependency",
+   "range": "^5.19.2",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "videojs-rotate-fullscreen",
    "version": "0.1.2",
    "weekly": 50,
@@ -2677,6 +2778,16 @@
    "with": null
   },
   {
+   "name": "videojs-notations",
+   "version": "0.0.4",
+   "weekly": 46,
+   "kind": null,
+   "range": null,
+   "verdict": "undeclared",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@hola.org/videojs-osmf",
    "version": "0.0.0-35",
    "weekly": 45,
@@ -2763,6 +2874,16 @@
    "kind": null,
    "range": null,
    "verdict": "undeclared",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojsflvh265car",
+   "version": "1.0.12",
+   "weekly": 44,
+   "kind": "dependency",
+   "range": "^7",
+   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -2947,38 +3068,8 @@
    "with": null
   },
   {
-   "name": "angular-video-js-player",
-   "version": "1.0.13",
-   "weekly": 40,
-   "kind": null,
-   "range": null,
-   "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "hexo-tag-videojs",
-   "version": "0.0.5",
-   "weekly": 40,
-   "kind": null,
-   "range": null,
-   "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "mind-gallery",
    "version": "1.1.11",
-   "weekly": 40,
-   "kind": null,
-   "range": null,
-   "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "straas-videojs-cta-card",
-   "version": "2.1.2",
    "weekly": 40,
    "kind": null,
    "range": null,
@@ -3197,6 +3288,16 @@
    "with": null
   },
   {
+   "name": "@leochen1216/videojs-chromecast",
+   "version": "2.0.0",
+   "weekly": 36,
+   "kind": "dependency",
+   "range": "^6.0.0",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@my-videojs/videojs-sprite-thumbnails",
    "version": "0.0.5",
    "weekly": 36,
@@ -3407,6 +3508,16 @@
    "with": null
   },
   {
+   "name": "videojs-hlsjs-progress-control",
+   "version": "1.0.2",
+   "weekly": 33,
+   "kind": "dependency",
+   "range": "^7.6.0",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "videojs-marker-plugin",
    "version": "1.0.1",
    "weekly": 33,
@@ -3429,16 +3540,6 @@
   {
    "name": "@filmgardi/videojs-collect-data",
    "version": "2.0.3",
-   "weekly": 32,
-   "kind": "dependency",
-   "range": "^6 || ^7",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "@filmgardi/videojs-season-playlist",
-   "version": "1.0.6",
    "weekly": 32,
    "kind": "dependency",
    "range": "^6 || ^7",
@@ -3472,16 +3573,6 @@
    "weekly": 32,
    "kind": "peer",
    "range": ">= 6 < 8",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojs-concurrence-limiter",
-   "version": "0.7.0",
-   "weekly": 32,
-   "kind": "dependency",
-   "range": "^6 || ^7",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -3522,16 +3613,6 @@
    "weekly": 31,
    "kind": "peer",
    "range": ">= 6 < 9",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "@leochen1216/videojs-chromecast",
-   "version": "2.0.0",
-   "weekly": 31,
-   "kind": "dependency",
-   "range": "^6.0.0",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -3657,16 +3738,6 @@
    "with": null
   },
   {
-   "name": "@nft-portal/portal-player",
-   "version": "0.1.10",
-   "weekly": 29,
-   "kind": "dependency",
-   "range": "^7.19.2",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "@xdml/video.js",
    "version": "7.5.5",
    "weekly": 29,
@@ -3763,6 +3834,16 @@
    "kind": null,
    "range": null,
    "verdict": "bundled",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojs-dotsub-captions",
+   "version": "0.1.1",
+   "weekly": 28,
+   "kind": "dependency",
+   "range": "^5.9.2",
+   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -3943,6 +4024,16 @@
    "kind": "dependency",
    "range": ">=6.2.7",
    "verdict": "gets-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "vjs-vast",
+   "version": "0.0.1",
+   "weekly": 26,
+   "kind": null,
+   "range": null,
+   "verdict": "bundled",
    "replace": "rebuild",
    "with": null
   },
@@ -4147,16 +4238,6 @@
    "with": null
   },
   {
-   "name": "videojs-dynamic-overlay",
-   "version": "2.0.0",
-   "weekly": 24,
-   "kind": "dependency",
-   "range": "^5.19.2",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "videojs-frankly-ttml",
    "version": "1.0.1",
    "weekly": 24,
@@ -4183,16 +4264,6 @@
    "kind": "dependency",
    "range": "^5.19.2",
    "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojs-vimeo2",
-   "version": "2.0.6",
-   "weekly": 24,
-   "kind": null,
-   "range": null,
-   "verdict": "bundled",
    "replace": "rebuild",
    "with": null
   },
@@ -4397,11 +4468,41 @@
    "with": null
   },
   {
+   "name": "agora-mpk-web",
+   "version": "1.0.1",
+   "weekly": 22,
+   "kind": "dependency",
+   "range": "^7.18.1",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "videocmp",
    "version": "0.7.6",
    "weekly": 22,
    "kind": "dependency",
    "range": "^7.0.5",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojs-captions-toggle",
+   "version": "1.0.0",
+   "weekly": 22,
+   "kind": "peer",
+   "range": "^4.5",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojs-contrib-hls-webpack",
+   "version": "5.12.2",
+   "weekly": 22,
+   "kind": "dependency",
+   "range": "^5.19.1 || ^6.2.0",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -4413,6 +4514,16 @@
    "kind": null,
    "range": null,
    "verdict": "v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "videojs-panorama-ypp",
+   "version": "0.1.8",
+   "weekly": 22,
+   "kind": "dependency",
+   "range": "^6.2.4",
+   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -4432,16 +4543,6 @@
    "weekly": 22,
    "kind": "dependency",
    "range": "^8",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojsflvh265car",
-   "version": "1.0.12",
-   "weekly": 22,
-   "kind": "dependency",
-   "range": "^7",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -4492,6 +4593,16 @@
    "weekly": 21,
    "kind": "dependency",
    "range": "^7.4.1",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "video-http-streaming-yojiang",
+   "version": "1.12.2",
+   "weekly": 21,
+   "kind": "dependency",
+   "range": "^6 || ^7",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -4577,22 +4688,22 @@
    "with": null
   },
   {
-   "name": "@my-videojs/videojs-resolution-switcher",
-   "version": "1.0.6",
-   "weekly": 20,
-   "kind": null,
-   "range": null,
-   "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "bh-videojs-contrib-eme",
    "version": "4.0.1",
    "weekly": 20,
    "kind": "dependency",
    "range": "^6 || ^7",
    "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "ch-videojs-quality-picker",
+   "version": "1.1.0",
+   "weekly": 20,
+   "kind": null,
+   "range": null,
+   "verdict": "undeclared",
    "replace": "rebuild",
    "with": null
   },
@@ -4767,6 +4878,16 @@
    "with": null
   },
   {
+   "name": "@ly-utils/video.js",
+   "version": "0.0.1",
+   "weekly": 19,
+   "kind": null,
+   "range": null,
+   "verdict": "bundled",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@my-videojs/videojs-progress-marker",
    "version": "1.0.3",
    "weekly": 19,
@@ -4813,16 +4934,6 @@
    "kind": null,
    "range": null,
    "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojs-captions-toggle",
-   "version": "1.0.0",
-   "weekly": 19,
-   "kind": "peer",
-   "range": "^4.5",
-   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -5153,16 +5264,6 @@
    "kind": "dependency",
    "range": "^5.19.2 || ^6 || ^7",
    "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "vjs-vast",
-   "version": "0.0.1",
-   "weekly": 17,
-   "kind": null,
-   "range": null,
-   "verdict": "bundled",
    "replace": "rebuild",
    "with": null
   },
@@ -5557,6 +5658,16 @@
    "with": null
   },
   {
+   "name": "@hisolver/videojs-theater-mode",
+   "version": "0.0.1",
+   "weekly": 14,
+   "kind": "dependency",
+   "range": "^5.2.1",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@mailonline/videojs-vast-vpaid",
    "version": "0.3.0",
    "weekly": 14,
@@ -5757,6 +5868,16 @@
    "with": null
   },
   {
+   "name": "xiaoe-vue-video-player",
+   "version": "1.0.0",
+   "weekly": 14,
+   "kind": "dependency",
+   "range": "7.19.2",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "yojiang-video.js",
    "version": "1.0.4",
    "weekly": 14,
@@ -5877,6 +5998,16 @@
    "with": null
   },
   {
+   "name": "@thelak/vue-videojs7",
+   "version": "0.1.4",
+   "weekly": 13,
+   "kind": "dependency",
+   "range": "^7.2.3",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
    "name": "@toth.adam.straxus/videojs-hls-quality-selector",
    "version": "1.1.4",
    "weekly": 13,
@@ -5897,28 +6028,8 @@
    "with": null
   },
   {
-   "name": "ch-videojs-quality-picker",
-   "version": "1.1.0",
-   "weekly": 13,
-   "kind": null,
-   "range": null,
-   "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "hm-http-streaming",
    "version": "0.0.2",
-   "weekly": 13,
-   "kind": null,
-   "range": null,
-   "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojs-automation",
-   "version": "0.3.1",
    "weekly": 13,
    "kind": null,
    "range": null,
@@ -5933,16 +6044,6 @@
    "kind": "peer",
    "range": ">=4",
    "verdict": "gets-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojs-notations",
-   "version": "0.0.4",
-   "weekly": 13,
-   "kind": null,
-   "range": null,
-   "verdict": "undeclared",
    "replace": "rebuild",
    "with": null
   },
@@ -6037,16 +6138,6 @@
    "with": null
   },
   {
-   "name": "@ly-utils/video.js",
-   "version": "0.0.1",
-   "weekly": 12,
-   "kind": null,
-   "range": null,
-   "verdict": "bundled",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "@mycujoo/videojs-ima",
    "version": "3.0.0-rc.1",
    "weekly": 12,
@@ -6097,16 +6188,6 @@
    "with": null
   },
   {
-   "name": "agora-mpk-web",
-   "version": "1.0.1",
-   "weekly": 12,
-   "kind": "dependency",
-   "range": "^7.18.1",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "emp-video-js",
    "version": "1.0.0",
    "weekly": 12,
@@ -6133,6 +6214,16 @@
    "kind": null,
    "range": null,
    "verdict": "bundled",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "node-videojs-vjstranscribe",
+   "version": "1.0.4",
+   "weekly": 12,
+   "kind": "dependency",
+   "range": "^8.5",
+   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -6312,6 +6403,16 @@
    "weekly": 11,
    "kind": "dependency",
    "range": "^7.5.5",
+   "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "@curiositystream/videojs-airplay",
+   "version": "1.0.4",
+   "weekly": 11,
+   "kind": "dependency",
+   "range": "^5.2.1",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -6567,16 +6668,6 @@
    "with": null
   },
   {
-   "name": "videojs-contrib-hls-webpack",
-   "version": "5.12.2",
-   "weekly": 11,
-   "kind": "dependency",
-   "range": "^5.19.1 || ^6.2.0",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "videojs-hls.js",
    "version": "0.0.1",
    "weekly": 11,
@@ -6767,8 +6858,8 @@
    "with": null
   },
   {
-   "name": "revdojo-video-player-ts",
-   "version": "0.0.2",
+   "name": "revdojo-video-player",
+   "version": "0.0.1",
    "weekly": 10,
    "kind": "dependency",
    "range": "^8.12.0",
@@ -6777,11 +6868,11 @@
    "with": null
   },
   {
-   "name": "videojs-hlsjs-progress-control",
-   "version": "1.0.2",
+   "name": "revdojo-video-player-ts",
+   "version": "0.0.2",
    "weekly": 10,
    "kind": "dependency",
-   "range": "^7.6.0",
+   "range": "^8.12.0",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -6857,16 +6948,6 @@
    "with": null
   },
   {
-   "name": "@curiositystream/videojs-airplay",
-   "version": "1.0.4",
-   "weekly": 9,
-   "kind": "dependency",
-   "range": "^5.2.1",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "@dlive/videojs-resolution-switcher",
    "version": "0.6.0",
    "weekly": 9,
@@ -6917,16 +6998,6 @@
    "with": null
   },
   {
-   "name": "@thelak/vue-videojs7",
-   "version": "0.1.4",
-   "weekly": 9,
-   "kind": "dependency",
-   "range": "^7.2.3",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "@video-js-plugins/videojs-ads-markers",
    "version": "1.0.0",
    "weekly": 9,
@@ -6953,16 +7024,6 @@
    "kind": null,
    "range": null,
    "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "video-http-streaming-yojiang",
-   "version": "1.12.2",
-   "weekly": 9,
-   "kind": "dependency",
-   "range": "^6 || ^7",
-   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -7053,16 +7114,6 @@
    "kind": null,
    "range": null,
    "verdict": "bundled",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "xiaoe-vue-video-player",
-   "version": "1.0.0",
-   "weekly": 9,
-   "kind": "dependency",
-   "range": "7.19.2",
-   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -7227,16 +7278,6 @@
    "with": null
   },
   {
-   "name": "videojs-dotsub-captions",
-   "version": "0.1.1",
-   "weekly": 8,
-   "kind": "dependency",
-   "range": "^5.9.2",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "videojs-elvnsmodal",
    "version": "1.0.1",
    "weekly": 8,
@@ -7262,16 +7303,6 @@
    "weekly": 8,
    "kind": "dependency",
    "range": "^6 || ^7",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "videojs-panorama-ypp",
-   "version": "0.1.8",
-   "weekly": 8,
-   "kind": "dependency",
-   "range": "^6.2.4",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -7337,16 +7368,6 @@
    "with": null
   },
   {
-   "name": "@hisolver/videojs-theater-mode",
-   "version": "0.0.1",
-   "weekly": 7,
-   "kind": "dependency",
-   "range": "^5.2.1",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
    "name": "@ly-utils/videojs-flash",
    "version": "0.0.1",
    "weekly": 7,
@@ -7393,16 +7414,6 @@
    "kind": null,
    "range": null,
    "verdict": "bundled",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "node-videojs-vjstranscribe",
-   "version": "1.0.4",
-   "weekly": 7,
-   "kind": "dependency",
-   "range": "^8.5",
-   "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
   },
@@ -7612,16 +7623,6 @@
    "weekly": 6,
    "kind": "dependency",
    "range": "^8.3.0",
-   "verdict": "blocks-v10",
-   "replace": "rebuild",
-   "with": null
-  },
-  {
-   "name": "revdojo-video-player",
-   "version": "0.0.1",
-   "weekly": 6,
-   "kind": "dependency",
-   "range": "^8.12.0",
    "verdict": "blocks-v10",
    "replace": "rebuild",
    "with": null
@@ -7883,6 +7884,16 @@
    "kind": "dependency",
    "range": "^7.18.1",
    "verdict": "blocks-v10",
+   "replace": "rebuild",
+   "with": null
+  },
+  {
+   "name": "@djangocfg/widget-video",
+   "version": "0.1.1",
+   "weekly": 0,
+   "kind": null,
+   "range": null,
+   "verdict": "v10",
    "replace": "rebuild",
    "with": null
   },

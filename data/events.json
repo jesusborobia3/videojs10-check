@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "date": "2026-12-15T19:36:10.566Z",
+  "name": "@djangocfg/widget-video",
+  "from": null,
+  "to": "v10",
+  "version": "0.1.1"
+ }
+]
