@@ -1,4 +1,5 @@
 name: weekly index
+# Rebuilds data/index.json from npm, records verdict changes and watches the migration guide.
 
 on:
   schedule:
