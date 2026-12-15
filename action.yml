@@ -1,0 +1,42 @@
+name: videojs10-check
+description: Annotate the plugins and lines that break when a project meets Video.js 10
+branding:
+  icon: alert-triangle
+  color: purple
+inputs:
+  root:
+    description: Project root with package.json (run npm ci first so node_modules exists, or keep package-lock.json)
+    default: .
+  paths:
+    description: Space-separated source paths to scan, relative to root
+    default: .
+  migrating:
+    description: "true to list every plugin that blocks a move to Video.js 10"
+    default: "false"
+  strict:
+    description: "true to fail on warnings too"
+    default: "false"
+  summary:
+    description: "true to write a Markdown table of the findings to the job summary"
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        V_ROOT: ${{ inputs.root }}
+        V_PATHS: ${{ inputs.paths }}
+        V_MIGRATING: ${{ inputs.migrating }}
+        V_STRICT: ${{ inputs.strict }}
+        V_SUMMARY: ${{ inputs.summary }}
+      run: |
+        args=(--root "$V_ROOT")
+        [ "$V_MIGRATING" = "true" ] && args+=(--migrating)
+        read -ra p <<< "$V_PATHS"
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/videojs10-check.js" "${p[@]}" "${args[@]}" --format github ${V_STRICT:+$([ "$V_STRICT" = "true" ] && echo --strict)}
+        code=$?
+        if [ "$V_SUMMARY" = "true" ] && [ -n "$GITHUB_STEP_SUMMARY" ]; then
+          node "$GITHUB_ACTION_PATH/bin/videojs10-check.js" "${p[@]}" "${args[@]}" --format markdown >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit $code

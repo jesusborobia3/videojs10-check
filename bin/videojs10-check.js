@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+'use strict'
+const path = require('path')
+const { run } = require('../src/check')
+
+const HELP = `videojs10-check [paths...] [options]
+
+Finds what breaks when a project meets Video.js 10: plugins that load the
+empty v10 "video.js" package, second copies of v8, peer ranges that exclude
+v10, plugins with no v10 equivalent, and Video.js 8 calls in your code.
+
+Options:
+  --root <dir>        project root with package.json (default: .)
+  --migrating         also list every plugin that blocks a move to v10
+  --format <f>        text (default), json, github, markdown
+  --strict            exit 1 on warnings too
+  -h, --help          this help
+`
+
+function parse (argv) {
+  const o = { paths: [], format: 'text', root: '.', strict: false, migrating: false }
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === '-h' || a === '--help') o.help = true
+    else if (a === '--strict') o.strict = true
+    else if (a === '--migrating') o.migrating = true
+    else if (a === '--format') o.format = argv[++i]
+    else if (a.startsWith('--format=')) o.format = a.slice(9)
+    else if (a === '--root') o.root = argv[++i]
+    else if (a.startsWith('--root=')) o.root = a.slice(7)
+    else if (a.startsWith('-')) { o.bad = a } else o.paths.push(a)
+  }
+  return o
+}
+
+const esc = (s) => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
+const escProp = (s) => esc(s).replace(/:/g, '%3A').replace(/,/g, '%2C')
+const md = (s) => String(s).replace(/\|/g, '\\|')
+
+function main () {
+  const o = parse(process.argv.slice(2))
+  if (o.help) { process.stdout.write(HELP); return 0 }
+  if (o.bad) { process.stderr.write(`unknown option ${o.bad}\n\n` + HELP); return 2 }
+  if (!['text', 'json', 'github', 'markdown'].includes(o.format)) { process.stderr.write(`unknown format ${o.format}\n`); return 2 }
+  const root = path.resolve(o.root)
+  const res = run(root, { paths: o.paths, migrating: o.migrating })
+  const f = res.findings
+  const n = (l) => f.filter((x) => x.level === l).length
+  if (o.format === 'json') {
+    process.stdout.write(JSON.stringify(res, null, 2) + '\n')
+  } else if (o.format === 'github') {
+    for (const x of f) process.stdout.write(`::${x.level} file=${escProp(x.file)},line=${x.line},title=${escProp('videojs10-check ' + x.code)}::${esc(x.message)}\n`)
+    process.stdout.write(`videojs10-check: ${n('error')} errors, ${n('warning')} warnings, ${n('notice')} notices\n`)
+  } else if (o.format === 'markdown') {
+    process.stdout.write('### videojs10-check\n\n')
+    if (!f.length) process.stdout.write('Nothing found that breaks with Video.js 10.\n')
+    else {
+      process.stdout.write('| Level | Where | Code | What |\n|---|---|---|---|\n')
+      for (const x of f) process.stdout.write(`| ${x.level} | \`${md(x.file)}:${x.line}\` | ${x.code} | ${md(x.message)} |\n`)
+    }
+    process.stdout.write(`\n${n('error')} errors, ${n('warning')} warnings, ${n('notice')} notices.\n`)
+  } else {
+    for (const x of f) process.stdout.write(`${x.file}:${x.line}  ${x.level.padEnd(7)} ${x.code}  ${x.message}\n`)
+    const src = res.treeSource ? `${res.packages} installed packages from ${res.treeSource}` : 'no node_modules or package-lock.json found'
+    process.stdout.write(`\n${n('error')} errors, ${n('warning')} warnings, ${n('notice')} notices (${src}; ${res.files} source files)\n`)
+  }
+  if (n('error') || (o.strict && n('warning'))) return 1
+  return 0
+}
+
+process.exitCode = main()

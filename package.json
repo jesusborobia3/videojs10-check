@@ -1,0 +1,11 @@
+{
+  "name": "videojs10-check",
+  "version": "0.1.0",
+  "description": "Find what breaks when your project meets Video.js 10: plugins that load the empty v10 video.js package, second copies of v8, peer ranges, plugins with no v10 equivalent and Video.js 8 calls in your code.",
+  "bin": { "videojs10-check": "bin/videojs10-check.js" },
+  "files": ["bin", "src", "data/plugins.json"],
+  "scripts": { "test": "node --test test/check.test.js" },
+  "keywords": ["video.js", "videojs", "videojs10", "migration", "upgrade", "lint"],
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

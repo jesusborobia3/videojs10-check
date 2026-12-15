@@ -1,0 +1,25 @@
+{
+  "_comment": "What replaces each Video.js 8 plugin in Video.js 10, taken only from the official migration guide. Anything not listed here gets the default verdict 'rebuild'. Guide: https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8",
+  "guide": "https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8",
+  "react_guide": "https://videojs.org/docs/framework/react/guides/migrate-from-video-js-8",
+  "plugins": {
+    "@videojs/http-streaming": { "verdict": "media", "with": "@videojs/hlsjs-video (or the bundled SPF HLS component for fMP4/CMAF)", "quote": "For an existing VHS integration, start with hls.js video and test your streams on supported browsers." },
+    "videojs-contrib-hls": { "verdict": "media", "with": "@videojs/hlsjs-video (or the bundled SPF HLS component for fMP4/CMAF)", "quote": "Choose a media component for each format or provider your v8 techs handled." },
+    "videojs-contrib-media-sources": { "verdict": "media", "with": "@videojs/hlsjs-video or @videojs/dash-video", "quote": "Choose a media component for each format or provider your v8 techs handled." },
+    "videojs-contrib-dash": { "verdict": "media", "with": "@videojs/dash-video (@videojs/shaka-video for protected DASH)", "quote": "Choose a media component for each format or provider your v8 techs handled." },
+    "videojs-contrib-eme": { "verdict": "media", "with": "source.drm on the media component; @videojs/shaka-video for protected DASH", "quote": "Move license URLs from v8's keySystems configuration to source.drm, keyed by EME key system ID." },
+    "videojs-contrib-quality-levels": { "verdict": "media", "with": "adaptive quality from the HLS or DASH media component", "quote": "Multiple <source> elements with size metadata don't become a quality menu. Use HLS or DASH for adaptive quality." },
+    "videojs-youtube": { "verdict": "media", "with": "@videojs/youtube-video", "quote": "YouTube, Vimeo | a tech plugin | the YouTube and Vimeo components" },
+    "videojs-vimeo": { "verdict": "media", "with": "@videojs/vimeo-video", "quote": "YouTube, Vimeo | a tech plugin | the YouTube and Vimeo components" },
+    "@devmobiliza/videojs-vimeo": { "verdict": "media", "with": "@videojs/vimeo-video", "quote": "YouTube, Vimeo | a tech plugin | the YouTube and Vimeo components" },
+    "videojs-mux": { "verdict": "media", "with": "@videojs/mux-video or @videojs/mux-audio", "quote": "Choose a media component for each format or provider your v8 techs handled." },
+    "@mux/videojs-kit": { "verdict": "media", "with": "@videojs/mux-video or @videojs/mux-audio", "quote": "Choose a media component for each format or provider your v8 techs handled." },
+    "@silvermine/videojs-chromecast": { "verdict": "builtin", "with": "the Cast button in the default skins plus the Google Cast extension", "quote": "Both include AirPlay and Cast buttons." },
+    "@silvermine/videojs-airplay": { "verdict": "builtin", "with": "the AirPlay button in the default skins", "quote": "Both include AirPlay and Cast buttons." },
+    "videojs-hotkeys": { "verdict": "builtin", "with": "the hotkey declarations in your local skin source", "quote": "Move userActions.hotkeys customizations into the local hotkey declarations." },
+    "videojs-contrib-ads": { "verdict": "none", "with": null, "quote": "No ads support. v8's IMA and ad-plugin ecosystem has no v10 equivalent." },
+    "videojs-ima": { "verdict": "none", "with": null, "quote": "No ads support. v8's IMA and ad-plugin ecosystem has no v10 equivalent." },
+    "videojs-playlist": { "verdict": "none", "with": null, "quote": "No playlist support. No videojs-playlist equivalent." },
+    "videojs-playlist-ui": { "verdict": "none", "with": null, "quote": "No playlist support. No videojs-playlist equivalent." }
+  }
+}
