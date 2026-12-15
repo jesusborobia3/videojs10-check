@@ -40,6 +40,11 @@ Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `
     migrating: true
 ```
 
+Use `--ignore <package>` for a plugin you have already accounted for during
+migration. Repeat the flag for multiple packages. Only findings whose package
+name matches exactly are omitted from the report and exit status; findings
+without a package still apply.
+
 ## Plugin index
 
 **[Browse it on the web](https://jesusborobia3.github.io/videojs10-check/)**: filter by verdict, link to any package (`#videojs-record`) or follow the [RSS of changes](https://jesusborobia3.github.io/videojs10-check/feed.xml). The CLI links each plugin to its row. The data, [`data/index.json`](data/index.json), is rebuilt every Tuesday from npm: every package we find that plugs into Video.js, with its range, weekly downloads and verdict. First run (2026-12-15, `video.js` 10.9.0), 786 packages:

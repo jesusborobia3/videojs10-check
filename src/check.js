@@ -274,7 +274,8 @@ function scanSource (root, paths) {
 function run (root, opts = {}) {
   const deps = checkDeps(root, opts)
   const src = scanSource(root, opts.paths && opts.paths.length ? opts.paths : ['.'])
-  const findings = [...deps.findings, ...src.findings]
+  const ignored = new Set(opts.ignore || [])
+  const findings = [...deps.findings, ...src.findings].filter(f => !ignored.has(f.package))
   const order = { error: 0, warning: 1, notice: 2 }
   findings.sort((a, b) => order[a.level] - order[b.level] || a.file.localeCompare(b.file) || a.line - b.line)
   return { findings, treeSource: deps.source, packages: deps.packages, files: src.files }
