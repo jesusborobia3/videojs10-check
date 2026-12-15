@@ -192,6 +192,29 @@ const RULES = [
   { code: 'V8_STYLESHEET', re: /video\.js\/dist\/video-js(\.min)?\.css|vjs\.zencdn\.net\/[\d.]+\/video-js(\.min)?\.css/, level: 'warning', what: 'stylesheet (in v10 it resolves to an empty file)' }
 ]
 
+// Methods that popular v8 plugins add to the player. They do not exist on a v10 player.
+// Only reported on something that looks like a player (player.ima(), this.player_.ads(), videojs('v').eme()).
+const INSTANCE_CALLS = {
+  ima: 'videojs-ima',
+  ads: 'videojs-contrib-ads',
+  playlist: 'videojs-playlist',
+  playlistUi: 'videojs-playlist-ui',
+  eme: 'videojs-contrib-eme',
+  qualityLevels: 'videojs-contrib-quality-levels',
+  hlsQualitySelector: 'videojs-hls-quality-selector',
+  httpSourceSelector: 'videojs-http-source-selector',
+  hotkeys: 'videojs-hotkeys',
+  chromecast: '@silvermine/videojs-chromecast',
+  airPlay: '@silvermine/videojs-airplay',
+  overlay: 'videojs-overlay',
+  watermark: 'videojs-watermark',
+  markers: 'videojs-markers',
+  wavesurfer: 'videojs-wavesurfer',
+  record: 'videojs-record',
+  mux: 'videojs-mux'
+}
+const INSTANCE_RE = new RegExp(`(?:\\b(?:\\w*[pP]layer_?(?:Ref)?|vjs)(?:\\.(?:current|value))?|\\bvideojs\\s*\\([^()]*\\))\\s*[?!]?\\.\\s*(${Object.keys(INSTANCE_CALLS).join('|')})\\s*(?:\\?\\.)?\\(`, 'g')
+
 function walk (dir, out, root) {
   for (const ent of safeList(dir)) {
     if (SKIP_DIR.has(ent)) continue
@@ -218,6 +241,12 @@ function scanText (text, file) {
       const isCode = r.code.startsWith('VJS8_')
       findings.push({ level: r.level, code: r.code, file, line: i + 1,
         message: `Video.js 8 ${r.what}.` + (isCode ? ` On v10 this throws ${r.code}: ${ERR_DOCS}${r.code.toLowerCase().replace(/_/g, '-')}` : ` See ${GUIDE}`) })
+    }
+    for (const m of line.matchAll(INSTANCE_RE)) {
+      const name = INSTANCE_CALLS[m[1]]
+      const advice = pluginAdvice(name)
+      findings.push({ level: 'warning', code: 'V8_PLUGIN_CALL', file, line: i + 1, package: name, advice,
+        message: `.${m[1]}() comes from the Video.js 8 plugin ${name}; a v10 player does not have it. ` + ADVICE_TEXT[advice.verdict](advice) })
     }
   }
   return findings
@@ -250,4 +279,4 @@ function run (root, opts = {}) {
   return { findings, treeSource: deps.source, packages: deps.packages, files: src.files }
 }
 
-module.exports = { run, checkDeps, scanText, scanSource, treeFromLock, treeFromNodeModules, resolveFrom, allows, pluginAdvice, RULES }
+module.exports = { run, checkDeps, scanText, scanSource, treeFromLock, treeFromNodeModules, resolveFrom, allows, pluginAdvice, isV10Package, RULES, INSTANCE_CALLS }

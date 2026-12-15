@@ -191,3 +191,29 @@ test('run() sorts errors first', () => {
   const r = run(dir)
   assert.deepStrictEqual(r.findings.map((x) => x.level), ['error', 'warning'])
 })
+
+test('plugin methods on a player instance', () => {
+  const src = [
+    "import videojs from 'video.js'",
+    'player.ima({ adTagUrl })',
+    'this.player_.ads()',
+    "videojs('v').eme()",
+    'playerRef.current?.qualityLevels()',
+    'audio.playlist()',
+    'player.play()',
+    'player.imageCapture()'
+  ].join('\n')
+  const f = scanText(src, 'a.js').filter((x) => x.code === 'V8_PLUGIN_CALL')
+  assert.deepStrictEqual(f.map((x) => `${x.line}:${x.package}`), ['2:videojs-ima', '3:videojs-contrib-ads', '4:videojs-contrib-eme', '5:videojs-contrib-quality-levels'])
+  assert.match(f[0].message, /no equivalent/)
+})
+
+test('CLI: SARIF output', () => {
+  const dir = project({ 'package.json': {}, 'src/my app.js': "import videojs from 'video.js'\nvideojs('v')\nplayer.ima()\n" })
+  let out
+  try { out = execFileSync(process.execPath, [path.join(__dirname, '..', 'bin', 'videojs10-check.js'), '--root', dir, '--format', 'sarif'], { encoding: 'utf8' }) } catch (e) { out = e.stdout }
+  const s = JSON.parse(out)
+  assert.strictEqual(s.version, '2.1.0')
+  assert.deepStrictEqual(s.runs[0].results.map((r) => `${r.ruleId}:${r.level}`), ['VJS8_LEGACY_INIT:error', 'V8_PLUGIN_CALL:warning'])
+  assert.strictEqual(s.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri, 'src/my%20app.js')
+})

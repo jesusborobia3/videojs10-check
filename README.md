@@ -14,6 +14,7 @@ It reads your installed tree (`node_modules` from npm, yarn or pnpm, or `package
 | `RANGE_ALLOWS_10` | warning | Your own `video.js` range (`*`, `latest`, `>=7`…) accepts v10. |
 | `VJS8_LEGACY_INIT`, `_PLUGIN`, `_COMPONENT`, `_GET_PLAYER`, `_OPTIONS` | error | A Video.js 8 call in your code that throws this exact code on v10, with the link to its docs page. Also `data-setup` and `class="video-js"` markup. |
 | `V8_STYLESHEET` | warning | `video.js/dist/video-js.css`, which is an empty file in v10. |
+| `V8_PLUGIN_CALL` | warning | A method that a v8 plugin adds to the player: `player.ima()`, `player.ads()`, `player.qualityLevels()`… |
 
 Each plugin finding says what replaces it, **only from the official guide** (`data/plugins.json` quotes the line): a media component (`@videojs/hlsjs-video`, `@videojs/dash-video`, `@videojs/youtube-video`…), something built into the skins (AirPlay, Cast, hotkeys), nothing (ads, IMA, playlist) or "rebuild it as a component". Video.js 8 gets security fixes until 2028-10-01, so staying on v8 is a valid answer.
 
@@ -25,7 +26,7 @@ npx github:jesusborobia3/videojs10-check --migrating   # list every plugin that 
 npx github:jesusborobia3/videojs10-check src --format markdown
 ```
 
-Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `json`, `github`, `markdown`. Silence a line with `// videojs10-check-disable-line` or `// videojs10-check-disable-next-line`.
+Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `json`, `github`, `markdown`, `sarif` (for GitHub code scanning). Silence a line with `// videojs10-check-disable-line` or `// videojs10-check-disable-next-line`.
 
 ### GitHub Action
 
@@ -37,9 +38,24 @@ Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `
     migrating: true
 ```
 
+## Plugin index
+
+[`data/index.json`](data/index.json) is rebuilt every Tuesday from npm: every package we find that plugs into Video.js, with its range, weekly downloads and verdict. First run (2026-12-15, `video.js` 10.9.0), 786 packages:
+
+| Verdict | Packages | Weekly downloads | Meaning |
+|---|---|---|---|
+| `gets-v10` | 36 | 227,410 | Its range accepts v10, but its code calls the v8 API. 18 have `video.js` as a direct dependency, so a fresh install brings the empty package by itself. |
+| `blocks-v10` | 516 | 3,226,062 | Its range stops at v8 or earlier: ERESOLVE (peer) or a second copy of v8 (dependency) in a v10 project. |
+| `undeclared` | 129 | 33,092 | Uses the v8 API and declares no range, so npm never warns. |
+| `bundled` | 75 | 232,970 | Ships its own copy of `video.js`; npm cannot break it. |
+| `v10` | 20 | 3,863 | Imports the new `@videojs/*` packages. |
+| `unclear` | 10 | 3,762 | Invalid or git range, or no v8 call found in the published files. |
+
+The verdict comes from a static read of the published tarball. Nothing is executed. Found a wrong row? Open an issue.
+
 ## Limits
 
-- Calls on a player instance (`player.ima()`, `player.qualityLevels()`) are not detected yet.
+- Plugin methods are only reported on names that look like a player (`player`, `this.player_`, `playerRef.current`, `videojs('id')`), and only for 17 known methods.
 - It does not read `yarn.lock` or `pnpm-lock.yaml` without `node_modules`.
 - No network, no dependencies, Node 18+.
 

@@ -2,6 +2,8 @@
 'use strict'
 const path = require('path')
 const { run } = require('../src/check')
+const pkg = require('../package.json')
+const { guide: GUIDE } = require('../data/plugins.json')
 
 const HELP = `videojs10-check [paths...] [options]
 
@@ -12,7 +14,7 @@ v10, plugins with no v10 equivalent, and Video.js 8 calls in your code.
 Options:
   --root <dir>        project root with package.json (default: .)
   --migrating         also list every plugin that blocks a move to v10
-  --format <f>        text (default), json, github, markdown
+  --format <f>        text (default), json, github, markdown, sarif
   --strict            exit 1 on warnings too
   -h, --help          this help
 `
@@ -37,17 +39,38 @@ const esc = (s) => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(
 const escProp = (s) => esc(s).replace(/:/g, '%3A').replace(/,/g, '%2C')
 const md = (s) => String(s).replace(/\|/g, '\\|')
 
+function sarif (findings) {
+  const level = { error: 'error', warning: 'warning', notice: 'note' }
+  const rules = new Map()
+  for (const f of findings) if (!rules.has(f.code)) rules.set(f.code, { id: f.code, helpUri: GUIDE })
+  return {
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [{
+      tool: { driver: { name: 'videojs10-check', version: pkg.version, informationUri: 'https://github.com/jesusborobia3/videojs10-check', rules: [...rules.values()] } },
+      results: findings.map((f) => ({
+        ruleId: f.code,
+        level: level[f.level],
+        message: { text: f.message },
+        locations: [{ physicalLocation: { artifactLocation: { uri: f.file.split('/').map(encodeURIComponent).join('/') }, region: { startLine: f.line } } }]
+      }))
+    }]
+  }
+}
+
 function main () {
   const o = parse(process.argv.slice(2))
   if (o.help) { process.stdout.write(HELP); return 0 }
   if (o.bad) { process.stderr.write(`unknown option ${o.bad}\n\n` + HELP); return 2 }
-  if (!['text', 'json', 'github', 'markdown'].includes(o.format)) { process.stderr.write(`unknown format ${o.format}\n`); return 2 }
+  if (!['text', 'json', 'github', 'markdown', 'sarif'].includes(o.format)) { process.stderr.write(`unknown format ${o.format}\n`); return 2 }
   const root = path.resolve(o.root)
   const res = run(root, { paths: o.paths, migrating: o.migrating })
   const f = res.findings
   const n = (l) => f.filter((x) => x.level === l).length
   if (o.format === 'json') {
     process.stdout.write(JSON.stringify(res, null, 2) + '\n')
+  } else if (o.format === 'sarif') {
+    process.stdout.write(JSON.stringify(sarif(f), null, 2) + '\n')
   } else if (o.format === 'github') {
     for (const x of f) process.stdout.write(`::${x.level} file=${escProp(x.file)},line=${x.line},title=${escProp('videojs10-check ' + x.code)}::${esc(x.message)}\n`)
     process.stdout.write(`videojs10-check: ${n('error')} errors, ${n('warning')} warnings, ${n('notice')} notices\n`)
