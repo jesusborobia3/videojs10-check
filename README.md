@@ -40,6 +40,14 @@ Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `
     migrating: true
 ```
 
+## Staying on Video.js 8
+
+If you rely on ads or playlists, see the [known gaps in Video.js 10](https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8#known-gaps). The [Video.js support policy](https://github.com/videojs/video.js/security#supported-versions) lists security fixes for v8 until October 1, 2028.
+
+- Set `"video.js": "^8"` in your app's `package.json` to [stay on v8](https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8#before-you-migrate). For plugins with a dependency range that accepts v10, use the overrides snippet printed by the CLI in text or Markdown format (Yarn uses `resolutions`). Reinstall, commit the updated lockfile, and verify the app and its plugins resolve v8.
+- In the GitHub Action example above, omit `migrating: true` (the default is `false`). The Action still scans your source and can report direct plugins that block a v10 migration. It still fails on errors, and also on warnings if you enable `strict`.
+- While you intentionally stay on v8, treat `PLUGIN_BLOCKS_V10`, `V8_STYLESHEET`, and `V8_PLUGIN_CALL` as migration notes when the dependency tree resolves v8. Investigate `RANGE_ALLOWS_10` and `PLUGIN_RANGE_ALLOWS_10`: a plugin's declared range may still trigger a warning after an override, so check the lockfile and resolved version before dismissing it. Legacy source calls can still report errors; omitting `migrating` doesn't disable those checks.
+
 ## Plugin index
 
 **[Browse it on the web](https://jesusborobia3.github.io/videojs10-check/)**: filter by verdict, link to any package (`#videojs-record`) or follow the [RSS of changes](https://jesusborobia3.github.io/videojs10-check/feed.xml). The CLI links each plugin to its row. The data, [`data/index.json`](data/index.json), is rebuilt every Tuesday from npm: every package we find that plugs into Video.js, with its range, weekly downloads and verdict. First run (2026-12-15, `video.js` 10.9.0), 786 packages:
