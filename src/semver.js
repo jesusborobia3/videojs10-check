@@ -1,6 +1,6 @@
 'use strict'
 // Minimal semver range matcher for release versions (no dependencies).
-// Covers the range syntax that Fastify plugins use in their metadata:
+// Covers the range syntax that Video.js plugins use on npm:
 // '5.x', '^5.0.0', '>=4', '4.x || 5.x', '~5.1.0', '>=4 <6', '4 - 5', '*'.
 
 function parseVersion (v) {
