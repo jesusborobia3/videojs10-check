@@ -12,6 +12,7 @@
     "videojs-youtube": { "verdict": "media", "with": "@videojs/youtube-video", "quote": "YouTube, Vimeo | a tech plugin | the YouTube and Vimeo components" },
     "videojs-vimeo": { "verdict": "media", "with": "@videojs/vimeo-video", "quote": "YouTube, Vimeo | a tech plugin | the YouTube and Vimeo components" },
     "@devmobiliza/videojs-vimeo": { "verdict": "media", "with": "@videojs/vimeo-video", "quote": "YouTube, Vimeo | a tech plugin | the YouTube and Vimeo components" },
+    "videojs-wistia-tech": { "verdict": "media", "with": "@videojs/wistia-video", "quote": "| Wistia | @videojs/wistia-video |" },
     "videojs-mux": { "verdict": "media", "with": "@videojs/mux-video or @videojs/mux-audio", "quote": "Choose a media component for each format or provider your v8 techs handled." },
     "@mux/videojs-kit": { "verdict": "media", "with": "@videojs/mux-video or @videojs/mux-audio", "quote": "Choose a media component for each format or provider your v8 techs handled." },
     "@silvermine/videojs-chromecast": { "verdict": "builtin", "with": "the Cast button in the default skins plus the Google Cast extension", "quote": "Both include AirPlay and Cast buttons." },

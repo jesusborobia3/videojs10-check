@@ -1,0 +1,18 @@
+{
+ "source": "https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8.md",
+ "checked": "2026-12-15",
+ "sha256": "9c93e1130f8f10f7ab0571666275807ed8639a7b9f8396f193c58ada526f715a",
+ "packages": [
+  "@videojs/cdn",
+  "@videojs/cli",
+  "@videojs/dash-video",
+  "@videojs/hlsjs-video",
+  "@videojs/html",
+  "@videojs/mux-audio",
+  "@videojs/mux-video",
+  "@videojs/shaka-video",
+  "@videojs/vimeo-video",
+  "@videojs/wistia-video",
+  "@videojs/youtube-video"
+ ]
+}

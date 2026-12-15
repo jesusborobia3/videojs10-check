@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: weekly
@@ -45,3 +46,32 @@ jobs:
             sleep $((n * 15))
           done
           [ "$ok" = 1 ]
+
+  guide:
+    # Opens an issue when the official migration guide changes (once per new hash).
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare the guide with data/guide.json
+        id: g
+        run: |
+          out=$(node index/guide-watch.js --body "$RUNNER_TEMP/body.md")
+          echo "$out"
+          echo "changed=$(echo "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).changed===true))')" >> "$GITHUB_OUTPUT"
+          echo "sha=$(echo "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log((JSON.parse(s).sha256||"").slice(0,12)))')" >> "$GITHUB_OUTPUT"
+      - name: Open an issue (unless one is open for this hash)
+        if: steps.g.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.g.outputs.sha }}
+        run: |
+          title="Migration guide changed (${SHA})"
+          if gh issue list --state open --search "in:title \"${title}\"" --json title --jq '.[].title' | grep -qF "$title"; then
+            echo "already open"; exit 0
+          fi
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"

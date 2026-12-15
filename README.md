@@ -40,7 +40,7 @@ Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `
 
 ## Plugin index
 
-[`data/index.json`](data/index.json) is rebuilt every Tuesday from npm: every package we find that plugs into Video.js, with its range, weekly downloads and verdict. First run (2026-12-15, `video.js` 10.9.0), 786 packages:
+**[Browse it on the web](https://jesusborobia3.github.io/videojs10-check/)**: filter by verdict, link to any package (`#videojs-record`) or follow the [RSS of changes](https://jesusborobia3.github.io/videojs10-check/feed.xml). The CLI links each plugin to its row. The data, [`data/index.json`](data/index.json), is rebuilt every Tuesday from npm: every package we find that plugs into Video.js, with its range, weekly downloads and verdict. First run (2026-12-15, `video.js` 10.9.0), 786 packages:
 
 | Verdict | Packages | Weekly downloads | Meaning |
 |---|---|---|---|
@@ -52,6 +52,8 @@ Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `
 | `unclear` | 10 | 3,762 | Invalid or git range, or no v8 call found in the published files. |
 
 The verdict comes from a static read of the published tarball. Nothing is executed. Found a wrong row? Open an issue.
+
+The same job compares the migration guide with the quotes in `data/plugins.json` and opens an issue when the guide changes.
 
 ## Limits
 

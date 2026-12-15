@@ -7,6 +7,7 @@ const fs = require('fs')
 const path = require('path')
 const { satisfies } = require('./semver')
 const PLUGINS = require('../data/plugins.json')
+const { indexUrl } = require('./anchor')
 
 const GUIDE = PLUGINS.guide
 const ERR_DOCS = 'https://videojs.org/docs/reference/api/'
@@ -142,7 +143,7 @@ function checkDeps (root, opts = {}) {
     const direct = Object.prototype.hasOwnProperty.call(own, e.name)
     const where = direct ? { file: pjFile, line: lineOf(e.name) } : { file: pjFile, line: 1 }
     const id = `${e.name}@${e.version}`
-    const tail = ' ' + ADVICE_TEXT[advice.verdict](advice)
+    const tail = ' ' + ADVICE_TEXT[advice.verdict](advice) + ` Index: ${indexUrl(e.name)}`
     const base = { package: e.name, version: e.version, range: range || null, kind: depRange ? 'dependency' : (peerRange ? 'peer' : null), resolved: rv, advice, path: p, ...where }
 
     if (!depRange && peerRange && rootMajor !== null && rootMajor >= 10 && allows(peerRange, rootVjs.version) === false) {

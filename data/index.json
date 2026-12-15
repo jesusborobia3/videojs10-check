@@ -6263,8 +6263,8 @@
    "kind": null,
    "range": null,
    "verdict": "undeclared",
-   "replace": "rebuild",
-   "with": null
+   "replace": "media",
+   "with": "@videojs/wistia-video"
   },
   {
    "name": "videojs-zapping",
