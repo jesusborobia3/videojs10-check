@@ -164,6 +164,42 @@ test('pluginAdvice: guide entries and default', () => {
   assert.strictEqual(pluginAdvice('videojs-anything').verdict, 'rebuild')
 })
 
+const cli = (dir, format) => execFileSync(process.execPath, [
+  path.join(__dirname, '..', 'bin', 'videojs10-check.js'), '--root', dir, '--format', format
+], { encoding: 'utf8' })
+
+for (const [lock, expected] of [
+  ['package-lock.json', { overrides: { 'videojs-record': { 'video.js': '^8' }, 'videojs-wavesurfer': { 'video.js': '^8' } } }],
+  ['pnpm-lock.yaml', { pnpm: { overrides: { 'video.js': '^8' } } }],
+  ['yarn.lock', { resolutions: { 'video.js': '^8' } }]
+]) {
+  test(`CLI: one copyable override for two risky plugins with ${lock}`, (t) => {
+    const dir = project({
+      [lock]: '{}',
+      'package.json': { dependencies: { 'video.js': '^8.23.4' } },
+      'node_modules/video.js/package.json': pkg('video.js', '8.23.4'),
+      'node_modules/videojs-record/package.json': pkg('videojs-record', '4.8.0', { dependencies: { 'video.js': '>=7' } }),
+      'node_modules/videojs-wavesurfer/package.json': pkg('videojs-wavesurfer', '3.10.0', { dependencies: { 'video.js': '*' } })
+    })
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+    for (const format of ['text', 'markdown']) {
+      const out = cli(dir, format)
+      const blocks = out.match(/^\{[\s\S]*?^\}/gm) || []
+      assert.strictEqual(blocks.length, 1)
+      assert.deepStrictEqual(JSON.parse(blocks[0]), expected)
+      assert.ok(out.lastIndexOf('PLUGIN_RANGE_ALLOWS_10') < out.indexOf(blocks[0]))
+      if (format === 'markdown') assert.ok(out.includes('```json\n' + blocks[0] + '\n```'))
+    }
+    for (const format of ['json', 'github', 'sarif']) assert.doesNotMatch(cli(dir, format), /"video\.js": "\^8"/)
+  })
+}
+
+test('CLI: no override for an app range warning without a plugin warning', (t) => {
+  const dir = project({ 'package.json': { dependencies: { 'video.js': '*' } } })
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  for (const format of ['text', 'markdown']) assert.doesNotMatch(cli(dir, format), /^\{/m)
+})
+
 test('CLI: exit codes and formats', () => {
   const dir = project({
     'package.json': { dependencies: { 'videojs-record': '4.8.0' } },

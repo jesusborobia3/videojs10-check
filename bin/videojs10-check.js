@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict'
+const fs = require('fs')
 const path = require('path')
 const { run } = require('../src/check')
 const pkg = require('../package.json')
@@ -58,6 +59,22 @@ function sarif (findings) {
   }
 }
 
+function printOverride (root, findings, format) {
+  const risky = findings.filter((x) => x.code === 'PLUGIN_RANGE_ALLOWS_10')
+  if (!risky.length) return
+
+  const pin = { 'video.js': '^8' }
+  let snippet
+  if (fs.existsSync(path.join(root, 'pnpm-lock.yaml'))) snippet = { pnpm: { overrides: pin } }
+  else if (fs.existsSync(path.join(root, 'yarn.lock'))) snippet = { resolutions: pin }
+  // npm rejects a global override that differs from a direct dependency's spec.
+  else snippet = { overrides: Object.fromEntries(risky.map((x) => [x.package, pin])) }
+
+  const json = JSON.stringify(snippet, null, 2)
+  process.stdout.write('\nTo stay on Video.js 8, merge this into your root package.json:\n\n')
+  process.stdout.write(format === 'markdown' ? '```json\n' + json + '\n```\n' : json + '\n')
+}
+
 function main () {
   const o = parse(process.argv.slice(2))
   if (o.help) { process.stdout.write(HELP); return 0 }
@@ -87,6 +104,7 @@ function main () {
     const src = res.treeSource ? `${res.packages} installed packages from ${res.treeSource}` : 'no node_modules or package-lock.json found'
     process.stdout.write(`\n${n('error')} errors, ${n('warning')} warnings, ${n('notice')} notices (${src}; ${res.files} source files)\n`)
   }
+  if (o.format === 'text' || o.format === 'markdown') printOverride(root, f, o.format)
   if (n('error') || (o.strict && n('warning'))) return 1
   return 0
 }
