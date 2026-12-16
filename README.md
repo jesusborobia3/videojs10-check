@@ -40,6 +40,11 @@ Exit code 1 when there are errors (`--strict`: warnings too). Formats: `text`, `
     migrating: true
 ```
 
+Use `--ignore <package>` for a plugin you have already accounted for during
+migration. Repeat the flag for multiple packages. Only findings whose package
+name matches exactly are omitted from the report and exit status; findings
+without a package still apply.
+
 ## Staying on Video.js 8
 
 If you rely on ads or playlists, see the [known gaps in Video.js 10](https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8#known-gaps). The [Video.js support policy](https://github.com/videojs/video.js/security#supported-versions) lists security fixes for v8 until October 1, 2028.

@@ -16,18 +16,26 @@ Options:
   --root <dir>        project root with package.json (default: .)
   --migrating         also list every plugin that blocks a move to v10
   --format <f>        text (default), json, github, markdown, sarif
+  --ignore <package>  omit findings for this exact package name (repeatable)
   --strict            exit 1 on warnings too
   -h, --help          this help
 `
 
 function parse (argv) {
-  const o = { paths: [], format: 'text', root: '.', strict: false, migrating: false }
+  const o = { paths: [], ignore: [], format: 'text', root: '.', strict: false, migrating: false }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '-h' || a === '--help') o.help = true
     else if (a === '--strict') o.strict = true
     else if (a === '--migrating') o.migrating = true
-    else if (a === '--format') o.format = argv[++i]
+    else if (a === '--ignore' || a.startsWith('--ignore=')) {
+      const name = a === '--ignore' ? argv[i + 1] : a.slice(9)
+      if (!name || name.startsWith('-')) o.error = '--ignore requires a package name'
+      else {
+        o.ignore.push(name)
+        if (a === '--ignore') i++
+      }
+    } else if (a === '--format') o.format = argv[++i]
     else if (a.startsWith('--format=')) o.format = a.slice(9)
     else if (a === '--root') o.root = argv[++i]
     else if (a.startsWith('--root=')) o.root = a.slice(7)
@@ -79,10 +87,11 @@ function printOverride (root, findings, format) {
 function main () {
   const o = parse(process.argv.slice(2))
   if (o.help) { process.stdout.write(HELP); return 0 }
+  if (o.error) { process.stderr.write(o.error + '\n'); return 2 }
   if (o.bad) { process.stderr.write(`unknown option ${o.bad}\n\n` + HELP); return 2 }
   if (!['text', 'json', 'github', 'markdown', 'sarif'].includes(o.format)) { process.stderr.write(`unknown format ${o.format}\n`); return 2 }
   const root = path.resolve(o.root)
-  const res = run(root, { paths: o.paths, migrating: o.migrating })
+  const res = run(root, { paths: o.paths, migrating: o.migrating, ignore: o.ignore })
   const f = res.findings
   const n = (l) => f.filter((x) => x.level === l).length
   if (o.format === 'json') {

@@ -4,7 +4,7 @@ const assert = require('node:assert')
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
-const { execFileSync } = require('child_process')
+const { execFileSync, spawnSync } = require('child_process')
 const { run, checkDeps, scanText, treeFromLock, resolveFrom, allows, pluginAdvice } = require('../src/check')
 
 function project (files) {
@@ -263,4 +263,30 @@ test('CLI: SARIF output', () => {
   assert.strictEqual(s.version, '2.1.0')
   assert.deepStrictEqual(s.runs[0].results.map((r) => `${r.ruleId}:${r.level}`), ['VJS8_LEGACY_INIT:error', 'V8_PLUGIN_CALL:warning'])
   assert.strictEqual(s.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri, 'src/my%20app.js')
+})
+
+test('CLI: ignore exact package findings and compute exit status from the rest', (t) => {
+  const dir = project({
+    'package.json': { dependencies: { 'video.js': '^10' } },
+    'node_modules/video.js/package.json': pkg('video.js', '10.0.0'),
+    'node_modules/videojs-record/package.json': pkg('videojs-record', '1.0.0', { dependencies: { 'video.js': '*' } }),
+    'node_modules/videojs-wavesurfer/package.json': pkg('videojs-wavesurfer', '1.0.0', { dependencies: { 'video.js': '*' } })
+  })
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const invoke = (...flags) => spawnSync(process.execPath, [
+    path.join(__dirname, '..', 'bin', 'videojs10-check.js'), '--root', dir, '--format', 'json', ...flags
+  ], { encoding: 'utf8' })
+  const partial = invoke('--ignore', 'videojs-record', '--ignore', 'videojs-wave')
+  assert.strictEqual(partial.status, 1, partial.stderr)
+  const findings = JSON.parse(partial.stdout).findings
+  assert.ok(findings.some(f => f.package === 'videojs-wavesurfer'))
+  assert.ok(findings.some(f => f.package === 'video.js'))
+  assert.ok(findings.every(f => f.package !== 'videojs-record'))
+  const complete = invoke('--ignore=videojs-record', '--ignore', 'videojs-wavesurfer')
+  assert.strictEqual(complete.status, 0, complete.stderr)
+  assert.ok(JSON.parse(complete.stdout).findings.some(f => f.package === 'video.js'))
+
+  const missing = invoke('--ignore', '--strict')
+  assert.strictEqual(missing.status, 2)
+  assert.match(missing.stderr, /--ignore requires a package name/)
 })
