@@ -71,6 +71,8 @@ body{font:15px/1.45 system-ui,sans-serif;max-width:1150px;margin:2em auto;paddin
 table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;padding:.4em;vertical-align:top;text-align:left}td.n{text-align:right;white-space:nowrap}
 .st{padding:.1em .4em;border-radius:3px;white-space:nowrap;background:#eee}.gets-v10{background:#f7c6c6}.blocks-v10{background:#fbe3c0}.undeclared{background:#f5efc0}.bundled{background:#d6e6fb}.v10{background:#d9f2d9}
 .flag{color:#b00;font-size:85%}.muted{color:#777}button{margin:.1em;cursor:pointer}button.on{font-weight:bold}tr:target{outline:2px solid #36c}input{padding:.3em}code{font-size:90%}
+/* phones: one card per row instead of a table wider than the screen */
+@media (max-width:700px){thead{display:none}table,tbody,tr,td{display:block}tr[hidden]{display:none}tr{border-bottom:1px solid #8886;padding:.6em 0}td,td.n,td.num{border:0;padding:.1em 0;text-align:left;overflow-wrap:anywhere}td:empty{display:none}td:nth-child(2):not(:empty)::before{content:"Weekly downloads: ";font-size:85%;opacity:.7}td:nth-child(4):not(:empty)::before{content:"video.js range: ";font-size:85%;opacity:.7}td:nth-child(5):not(:empty)::before{content:"In v10: ";font-size:85%;opacity:.7}}
 </style></head><body>
 <h1>Video.js 10 plugin index</h1>
 <p>In Video.js 10 the <code>video.js</code> package has no player: it only holds shims that throw <code>VJS8_LEGACY_*</code> errors, and there is no plugin system
