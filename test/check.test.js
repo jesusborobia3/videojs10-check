@@ -106,6 +106,57 @@ test('package-lock.json v3 when node_modules is missing', () => {
   assert.deepStrictEqual(codes(r.findings), ['PLUGIN_GETS_V10_SHIM:videojs-markers'])
 })
 
+test('CLI: Yarn Classic resolves each plugin by its video.js selector without an install', (t) => {
+  const dir = project({
+    'package.json': { dependencies: { 'video.js': '^8', '@demo/plugin': '^1', 'other-plugin': '2' } },
+    'yarn.lock': `# yarn lockfile v1
+
+"@demo/plugin@^1":
+  version "1.0.0"
+  dependencies:
+    video.js ">=7.0.5"
+
+other-plugin@2:
+  version "2.0.0"
+  dependencies:
+    video.js "^8"
+
+video.js@10, "video.js@>=7.0.5":
+  version "10.9.0"
+
+video.js@^8:
+  version "8.23.4"
+`
+  })
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const result = spawnSync(process.execPath, [
+    path.join(__dirname, '..', 'bin', 'videojs10-check.js'), '--root', dir, '--format', 'json'
+  ], { encoding: 'utf8' })
+  assert.strictEqual(result.status, 1, result.stderr)
+  const { treeSource, findings } = JSON.parse(result.stdout)
+  assert.strictEqual(treeSource, 'yarn.lock')
+  assert.deepStrictEqual(findings.map(f => [f.code, f.package, f.resolved]), [
+    ['PLUGIN_GETS_V10_SHIM', '@demo/plugin', '10.9.0'],
+    ['PLUGIN_BLOCKS_V10', 'other-plugin', '8.23.4']
+  ])
+})
+
+test('Yarn Classic is a fallback after node_modules and package-lock.json; Berry is ignored', (t) => {
+  const yarn = { 'package.json': { dependencies: { 'video.js': '^10' } }, 'yarn.lock': '# yarn lockfile v1\nvideo.js@^10:\n  version "10.9.0"\n' }
+  const npm = { 'package-lock.json': { packages: { 'node_modules/video.js': { version: '8.0.0' } } } }
+  const installed = { 'node_modules/video.js/package.json': pkg('video.js', '8.1.0') }
+  for (const [files, expected] of [
+    [{ ...yarn, ...npm, ...installed }, 'node_modules'],
+    [{ ...yarn, ...npm }, 'package-lock.json'],
+    [yarn, 'yarn.lock'],
+    [{ 'yarn.lock': '__metadata:\n  version: 8\n"video.js@npm:^10":\n  version: 10.9.0\n' }, null]
+  ]) {
+    const dir = project(files)
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+    assert.strictEqual(checkDeps(dir).source, expected)
+  }
+})
+
 test('resolveFrom follows Node lookup through nested node_modules', () => {
   const tree = treeFromLock({ packages: {
     'node_modules/video.js': { version: '10.9.0' },

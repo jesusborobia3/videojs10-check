@@ -111,7 +111,7 @@ function main () {
     process.stdout.write(`\n${n('error')} errors, ${n('warning')} warnings, ${n('notice')} notices.\n`)
   } else {
     for (const x of f) process.stdout.write(`${x.file}:${x.line}  ${x.level.padEnd(7)} ${x.code}  ${x.message}\n`)
-    const src = res.treeSource ? `${res.packages} installed packages from ${res.treeSource}` : 'no node_modules or package-lock.json found'
+    const src = res.treeSource ? `${res.packages} packages from ${res.treeSource}` : 'no node_modules or supported lockfile found'
     process.stdout.write(`\n${n('error')} errors, ${n('warning')} warnings, ${n('notice')} notices (${src}; ${res.files} source files)\n`)
   }
   if (o.format === 'text' || o.format === 'markdown') printOverride(root, f, o.format)
