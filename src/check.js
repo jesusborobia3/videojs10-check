@@ -202,6 +202,8 @@ const INSTANCE_CALLS = {
   playlistUi: 'videojs-playlist-ui',
   eme: 'videojs-contrib-eme',
   qualityLevels: 'videojs-contrib-quality-levels',
+  qualityMenu: 'videojs-contrib-quality-menu',
+  mobileUi: 'videojs-mobile-ui',
   hlsQualitySelector: 'videojs-hls-quality-selector',
   httpSourceSelector: 'videojs-http-source-selector',
   hotkeys: 'videojs-hotkeys',
