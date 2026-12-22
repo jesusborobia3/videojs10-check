@@ -246,12 +246,23 @@ test('plugin methods on a player instance', () => {
     'this.player_.ads()',
     "videojs('v').eme()",
     'playerRef.current?.qualityLevels()',
+    'player.qualityMenu()',
+    'playerRef.current?.mobileUi()',
+    'audio.qualityMenu()',
+    'player.mobileUiSettings()',
     'audio.playlist()',
     'player.play()',
     'player.imageCapture()'
   ].join('\n')
   const f = scanText(src, 'a.js').filter((x) => x.code === 'V8_PLUGIN_CALL')
-  assert.deepStrictEqual(f.map((x) => `${x.line}:${x.package}`), ['2:videojs-ima', '3:videojs-contrib-ads', '4:videojs-contrib-eme', '5:videojs-contrib-quality-levels'])
+  assert.deepStrictEqual(f.map((x) => `${x.line}:${x.package}`), [
+    '2:videojs-ima',
+    '3:videojs-contrib-ads',
+    '4:videojs-contrib-eme',
+    '5:videojs-contrib-quality-levels',
+    '6:videojs-contrib-quality-menu',
+    '7:videojs-mobile-ui'
+  ])
   assert.match(f[0].message, /no equivalent/)
 })
 
