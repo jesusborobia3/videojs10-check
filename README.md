@@ -2,7 +2,7 @@
 
 `npm install video.js` now gives you Video.js 10, and the `video.js` package in 10.x has no player: it only holds shims that throw `VJS8_LEGACY_*` errors. Video.js 10 also has no plugin system, no ads and no playlist. The [official migration guide](https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8) says to "audit each plugin and plan its replacement". This tool does the audit.
 
-It reads your installed tree (`node_modules` from npm, yarn or pnpm, or `package-lock.json`) and your source, and reports:
+It reads your installed tree (`node_modules` from npm, Yarn or pnpm) and your source. Without an install it checks `package-lock.json` first, then Yarn Classic's `yarn.lock` (v1). It reports:
 
 | Code | Level | What it means |
 |---|---|---|
@@ -73,7 +73,7 @@ The same job compares the migration guide with the quotes in `data/plugins.json`
 ## Limits
 
 - Plugin methods are only reported on names that look like a player (`player`, `this.player_`, `playerRef.current`, `videojs('id')`), and only for 17 known methods.
-- It does not read `yarn.lock` or `pnpm-lock.yaml` without `node_modules`.
+- Yarn Classic lockfiles record dependency ranges, not peer dependencies or install paths. The checker matches each plugin's `video.js` range to its locked version. For peer checks, Yarn Berry or pnpm, install dependencies first.
 - No network, no dependencies, Node 18+.
 
 ## License

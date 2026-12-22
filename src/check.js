@@ -1,7 +1,7 @@
 'use strict'
 // videojs10-check: what breaks when a project meets Video.js 10.
 // No dependencies. Reads the installed tree (node_modules, any package manager)
-// or package-lock.json, plus the project's own source for Video.js 8 calls.
+// or an npm or Yarn Classic lockfile, plus the project's own source for Video.js 8 calls.
 
 const fs = require('fs')
 const path = require('path')
@@ -18,6 +18,7 @@ function allows (range, version) {
 }
 const majorOf = (v) => { const m = /^(\d+)\./.exec(String(v || '')); return m ? +m[1] : null }
 const readJSON = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return null } }
+const readText = (f) => { try { return fs.readFileSync(f, 'utf8') } catch { return '' } }
 
 // ---------------------------------------------------------------- tree
 // A tree is a Map from a POSIX path relative to the project root
@@ -29,6 +30,50 @@ function treeFromLock (lock) {
     if (!p || e.link) continue
     const name = e.name || p.slice(p.lastIndexOf('node_modules/') + 13)
     tree.set(p, { name, version: e.version, dependencies: e.dependencies || {}, peerDependencies: e.peerDependencies || {} })
+  }
+  return tree
+}
+
+function treeFromYarnLock (text, ownRange) {
+  const tree = new Map()
+  if (!/^# yarn lockfile v1$/m.test(text)) return tree
+  const entries = new Map()
+  let entry
+  let deps = false
+  for (const line of text.split(/\r?\n/)) {
+    if (!line || line.startsWith('#')) continue
+    if (!line.startsWith(' ')) {
+      entry = null
+      deps = false
+      if (!line.endsWith(':')) continue
+      const selectors = line.slice(0, -1).split(/,\s+/).map(s => s.replace(/^"|"$/g, ''))
+      const at = selectors[0].indexOf('@', 1) // skip the leading @ of a scoped name
+      if (at < 1) continue
+      entry = { name: selectors[0].slice(0, at), dependencies: {}, peerDependencies: {} }
+      for (const selector of selectors) entries.set(selector, entry)
+    } else if (entry && /^  \S/.test(line)) {
+      const version = /^  version "?([^" ]+)/.exec(line)
+      if (version) entry.version = version[1]
+      deps = /^  (?:dependencies|optionalDependencies):$/.test(line)
+    } else if (deps) {
+      const dep = /^    "?video\.js"? (.+)$/.exec(line)
+      if (dep) entry.dependencies['video.js'] = dep[1].replace(/^"|"$/g, '')
+    }
+  }
+
+  // Yarn records selectors, not install paths. Put a different resolution
+  // under the plugin so resolveFrom sees its copy instead of the app's.
+  const root = ownRange && entries.get('video.js@' + ownRange)
+  if (root && root.version) tree.set('node_modules/video.js', root)
+  for (const e of new Set(entries.values())) {
+    if (!e.version || e.name === 'video.js') continue
+    const range = e.dependencies['video.js']
+    const video = range && entries.get('video.js@' + range)
+    if (range && (!video || !video.version)) continue
+    let p = 'node_modules/' + e.name
+    if (tree.has(p)) p += '@' + e.version
+    tree.set(p, e)
+    if (video && video !== root) tree.set(p + '/node_modules/video.js', video)
   }
   return tree
 }
@@ -110,8 +155,12 @@ function checkDeps (root, opts = {}) {
     if (lock && lock.packages) { tree = treeFromLock(lock); source = 'package-lock.json' }
   }
   const own = { ...pj.dependencies, ...pj.devDependencies, ...pj.optionalDependencies, ...pj.peerDependencies }
+  if ((!tree || tree.size === 0) && fs.existsSync(path.join(root, 'yarn.lock'))) {
+    const yarn = treeFromYarnLock(readText(path.join(root, 'yarn.lock')), own['video.js'])
+    if (yarn.size) { tree = yarn; source = 'yarn.lock' }
+  }
   const pjFile = 'package.json'
-  const pjText = (() => { try { return fs.readFileSync(path.join(root, 'package.json'), 'utf8') } catch { return '' } })()
+  const pjText = readText(path.join(root, pjFile))
   const lineOf = (name) => { const i = pjText.split('\n').findIndex((l) => l.includes(`"${name}"`)); return i === -1 ? 1 : i + 1 }
 
   const rootVjs = tree && tree.get('node_modules/video.js')
@@ -152,8 +201,9 @@ function checkDeps (root, opts = {}) {
       continue
     }
     if (rMajor !== null && rMajor >= 10) {
+      const manager = source === 'yarn.lock' ? 'Yarn' : 'npm'
       findings.push({ ...base, level: 'error', code: 'PLUGIN_GETS_V10_SHIM',
-        message: `${id} loads video.js ${rv}, which has no player: it will throw VJS8_LEGACY_* at startup.` + (range && allows(range, rv) ? ` Its ${base.kind} range "${range}" let npm pick v10.` : '') + tail })
+        message: `${id} loads video.js ${rv}, which has no player: it will throw VJS8_LEGACY_* at startup.` + (range && allows(range, rv) ? ` Its ${base.kind} range "${range}" let ${manager} pick v10.` : '') + tail })
       continue
     }
     if (rMajor !== null && rMajor < 10 && rootMajor !== null && rootMajor >= 10 && resolved !== 'node_modules/video.js') {
@@ -281,4 +331,4 @@ function run (root, opts = {}) {
   return { findings, treeSource: deps.source, packages: deps.packages, files: src.files }
 }
 
-module.exports = { run, checkDeps, scanText, scanSource, treeFromLock, treeFromNodeModules, resolveFrom, allows, pluginAdvice, isV10Package, RULES, INSTANCE_CALLS }
+module.exports = { run, checkDeps, scanText, scanSource, treeFromLock, treeFromYarnLock, treeFromNodeModules, resolveFrom, allows, pluginAdvice, isV10Package, RULES, INSTANCE_CALLS }
