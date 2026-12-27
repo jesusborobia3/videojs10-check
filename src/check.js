@@ -1,7 +1,7 @@
 'use strict'
 // videojs10-check: what breaks when a project meets Video.js 10.
 // No dependencies. Reads the installed tree (node_modules, any package manager)
-// or an npm or Yarn Classic lockfile, plus the project's own source for Video.js 8 calls.
+// or an npm, Yarn Classic or pnpm lockfile, plus the project's own source for Video.js 8 calls.
 
 const fs = require('fs')
 const path = require('path')
@@ -74,6 +74,43 @@ function treeFromYarnLock (text, ownRange) {
     if (tree.has(p)) p += '@' + e.version
     tree.set(p, e)
     if (video && video !== root) tree.set(p + '/node_modules/video.js', video)
+  }
+  return tree
+}
+
+// pnpm lockfile v9 stores resolved versions, not the original dependency
+// ranges. Keep each snapshot's resolution local without inventing a range.
+function treeFromPnpmLock (text) {
+  const tree = new Map()
+  if (!/^lockfileVersion: ['"]?9\.0['"]?$/m.test(text)) return tree
+  const video = version => ({ name: 'video.js', version, dependencies: {}, peerDependencies: {} })
+  let section, entry, group, rootVideo
+  for (const line of text.split(/\r?\n/)) {
+    if (!line || line.startsWith('#')) continue
+    if (/^\S/.test(line)) {
+      section = line
+      entry = group = rootVideo = null
+    } else if (/^  \S/.test(line)) {
+      entry = line.trim().replace(/:$/, '').replace(/^['"]|['"]$/g, '')
+      group = rootVideo = null
+      // A workspace-wide snapshot list cannot be attributed to one app.
+      if (section === 'importers:' && entry !== '.') return new Map()
+    } else if (/^    \S/.test(line)) {
+      group = line.trim()
+      rootVideo = null
+    } else if (section === 'importers:' && entry === '.' && /^(devDependencies|optionalDependencies|dependencies):$/.test(group)) {
+      if (/^      \S/.test(line)) rootVideo = line.trim() === 'video.js:'
+      const m = rootVideo && /^        version: ['"]?(\d+\.\d+\.\d+[\w.+-]*)/.exec(line)
+      if (m) tree.set('node_modules/video.js', video(m[1]))
+    } else if (section === 'snapshots:' && entry && /^(optionalDependencies|dependencies):$/.test(group)) {
+      const dep = /^      video\.js: ['"]?(\d+\.\d+\.\d+[\w.+-]*)/.exec(line)
+      if (!dep) continue
+      const pkg = /^(.+?)@(\d+\.\d+\.\d+[\w.+-]*)(?:\(|$)/.exec(entry)
+      if (!pkg || pkg[1] === 'video.js') continue
+      const p = 'node_modules/' + entry
+      tree.set(p, { name: pkg[1], version: pkg[2], dependencies: {}, peerDependencies: {} })
+      tree.set(p + '/node_modules/video.js', video(dep[1]))
+    }
   }
   return tree
 }
@@ -159,6 +196,10 @@ function checkDeps (root, opts = {}) {
     const yarn = treeFromYarnLock(readText(path.join(root, 'yarn.lock')), own['video.js'])
     if (yarn.size) { tree = yarn; source = 'yarn.lock' }
   }
+  if ((!tree || tree.size === 0) && fs.existsSync(path.join(root, 'pnpm-lock.yaml'))) {
+    const pnpm = treeFromPnpmLock(readText(path.join(root, 'pnpm-lock.yaml')))
+    if (pnpm.size) { tree = pnpm; source = 'pnpm-lock.yaml' }
+  }
   const pjFile = 'package.json'
   const pjText = readText(path.join(root, pjFile))
   const lineOf = (name) => { const i = pjText.split('\n').findIndex((l) => l.includes(`"${name}"`)); return i === -1 ? 1 : i + 1 }
@@ -183,7 +224,8 @@ function checkDeps (root, opts = {}) {
     const depRange = e.dependencies['video.js']
     const peerRange = e.peerDependencies['video.js']
     const known = Object.prototype.hasOwnProperty.call(PLUGINS.plugins, e.name)
-    if (!depRange && !peerRange && !known) continue
+    // pnpm entries have a snapshot resolution but no declared range.
+    if (!depRange && !peerRange && !known && source !== 'pnpm-lock.yaml') continue
     const range = depRange || peerRange
     const resolved = resolveFrom(tree, p, 'video.js')
     const rv = resolved ? tree.get(resolved).version : null
@@ -333,4 +375,4 @@ function run (root, opts = {}) {
   return { findings, treeSource: deps.source, packages: deps.packages, files: src.files }
 }
 
-module.exports = { run, checkDeps, scanText, scanSource, treeFromLock, treeFromYarnLock, treeFromNodeModules, resolveFrom, allows, pluginAdvice, isV10Package, RULES, INSTANCE_CALLS }
+module.exports = { run, checkDeps, scanText, scanSource, treeFromLock, treeFromYarnLock, treeFromPnpmLock, treeFromNodeModules, resolveFrom, allows, pluginAdvice, isV10Package, RULES, INSTANCE_CALLS }
