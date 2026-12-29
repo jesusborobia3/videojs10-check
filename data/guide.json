@@ -1,7 +1,7 @@
 {
  "source": "https://videojs.org/docs/framework/html/guides/migrate-from-video-js-8.md",
- "checked": "2026-12-15",
- "sha256": "9c93e1130f8f10f7ab0571666275807ed8639a7b9f8396f193c58ada526f715a",
+ "checked": "2026-12-29",
+ "sha256": "6acfec85ddf24804cbc3892d9e11f070bd8ea2de3940e0d4939e8cb9262144ef",
  "packages": [
   "@videojs/cdn",
   "@videojs/cli",
