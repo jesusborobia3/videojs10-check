@@ -141,6 +141,75 @@ video.js@^8:
   ])
 })
 
+test('CLI: pnpm v9 resolves scoped plugin snapshots independently of the root', (t) => {
+  const dir = project({
+    'package.json': { devDependencies: { 'video.js': '^8', '@demo/plugin': '^1', 'other-plugin': '2' } },
+    'pnpm-lock.yaml': `lockfileVersion: '9.0'
+
+importers:
+  .:
+    devDependencies:
+      video.js:
+        specifier: ^8
+        version: 8.23.4
+
+packages:
+  '@demo/plugin@1.0.0':
+    peerDependencies:
+      video.js: '>=7'
+
+snapshots:
+  '@demo/plugin@1.0.0(video.js@10.9.0)':
+    dependencies:
+      video.js: 10.9.0
+  other-plugin@2.0.0:
+    optionalDependencies:
+      video.js: 8.23.4
+  video.js@8.23.4: {}
+  video.js@10.9.0: {}
+`
+  })
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const result = spawnSync(process.execPath, [
+    path.join(__dirname, '..', 'bin', 'videojs10-check.js'), '--root', dir, '--format', 'json'
+  ], { encoding: 'utf8' })
+  assert.strictEqual(result.status, 1, result.stderr)
+  const { treeSource, findings } = JSON.parse(result.stdout)
+  assert.strictEqual(treeSource, 'pnpm-lock.yaml')
+  assert.deepStrictEqual(findings.map(f => [f.code, f.package, f.resolved, f.range]), [
+    ['PLUGIN_GETS_V10_SHIM', '@demo/plugin', '10.9.0', null],
+    ['PLUGIN_BLOCKS_V10', 'other-plugin', '8.23.4', null]
+  ])
+})
+
+test('pnpm skips older formats and shared workspace snapshots, and respects installed packages', (t) => {
+  const lock = `lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      video.js:
+        specifier: ^10
+        version: 10.9.0
+snapshots:
+  video.js@10.9.0: {}
+`
+  for (const [text, expected] of [
+    [lock, 'pnpm-lock.yaml'],
+    [lock.replace('9.0', '6.0'), null],
+    [lock.replace('snapshots:', '  packages/demo: {}\nsnapshots:'), null]
+  ]) {
+    const dir = project({ 'pnpm-lock.yaml': text })
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+    assert.strictEqual(checkDeps(dir).source, expected)
+  }
+  const dir = project({
+    'pnpm-lock.yaml': lock,
+    'node_modules/video.js/package.json': pkg('video.js', '8.23.4')
+  })
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  assert.strictEqual(checkDeps(dir).source, 'node_modules')
+})
+
 test('Yarn Classic is a fallback after node_modules and package-lock.json; Berry is ignored', (t) => {
   const yarn = { 'package.json': { dependencies: { 'video.js': '^10' } }, 'yarn.lock': '# yarn lockfile v1\nvideo.js@^10:\n  version "10.9.0"\n' }
   const npm = { 'package-lock.json': { packages: { 'node_modules/video.js': { version: '8.0.0' } } } }
